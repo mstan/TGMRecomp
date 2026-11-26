@@ -122,6 +122,8 @@ class ReviewGame:
             # --load-state is an unattended capture mode. The normal slot
             # request preserves native window, physical input and real audio.
             env['PSX_LOAD_SLOT'] = '0'
+        if case.get('rewind'):
+            env['PSX_REWIND'] = '1'
         self.log = (runtime / ('runtime-'+datetime.now().strftime('%Y%m%d-%H%M%S')+'.log')).open('wb')
         self.process = subprocess.Popen(argv, cwd=runtime, env=env,
             stdout=self.log, stderr=subprocess.STDOUT,
