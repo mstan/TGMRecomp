@@ -6,6 +6,22 @@ id = "CAPCOM_ZN2"
 firmware = "COH-3002C"
 set = "tgmj"
 
+[[input]]
+id = "bios"
+role = "bios"
+label = "COH-3002C BIOS archive"
+patterns = "*.zip"
+[[input]]
+id = "game"
+role = "game"
+label = "Tetris: The Grand Master archive"
+patterns = "*.zip"
+[[input]]
+id = "qsound"
+role = "aux"
+label = "QSound DSP firmware (dl-1425.bin)"
+patterns = "*.bin,*.zip"
+
 [[region]]
 name = "bios"
 size = 0x80000

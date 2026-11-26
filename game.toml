@@ -1,7 +1,14 @@
-# Native BIOS bring-up configuration. Game binding and UI inputs remain pending.
+# Original ROM-board inputs are validated and assembled by the native launcher.
 [game]
 name = "Tetris: The Grand Master"
 id = "tgmj"
+region = "Japan"
+players = 2
+entry_pc = "0x80010008"
+
+[board]
+id = "CAPCOM_ZN2"
+manifest = "board.toml"
 
 [runtime]
 debug_port = 4592
@@ -10,8 +17,6 @@ memcard_dir = "saves"
 bios_hle = false
 hle_scheduler = false
 overlay_cache = false
-turbo_loads = false
-offer_turbo_loads = false
 
 [video]
 renderer = "software"
