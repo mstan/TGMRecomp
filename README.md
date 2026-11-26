@@ -4,7 +4,8 @@ ZN-2 native recompilation consumer for the verified `tgmj` set. This repository
 owns title identity, discovery and packaging and pins the shared `sonyzn2`
 engine, which pins PSXRecomp. Native BIOS startup and scripted single-player
 gameplay, native input setup and current-build save/load are working.
-Complete mechanics, sound fidelity and physical controls remain under
+Original double-clear/scoring and Game Over/restart checks also pass. Sound
+fidelity, physical controls and individual owner acceptance remain under
 qualification.
 
 Run the built `TGMRecomp` application and select these original files in
@@ -34,7 +35,8 @@ python sonyzn2/tools/rom_manifest.py --manifest board.toml \
 
 Generated code, original inputs and private game data stay outside Git. The
 command above prepares validated input regions; it does not produce a finished
-player build. Owner QA and packaging remain in progress. The BIOS and sound
+player build. A verified local package and build-specific owner review scenarios
+are prepared; individual human results remain pending. The BIOS and sound
 processors use LLE; host-native HLE is reserved for later opt-in providers.
 See the engine's
 [validation](sonyzn2/docs/VALIDATION.md) for individual results and its
