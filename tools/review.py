@@ -25,7 +25,7 @@ def save_json(path, value):
 
 
 class ReviewGame:
-    def __init__(self, manifest):
+    def __init__(self, manifest, unattended=False):
         self.root = manifest.parent
         self.manifest = json.loads(manifest.read_text(encoding='utf8'))
         self.exe = self.root / self.manifest['exe']
@@ -37,6 +37,7 @@ class ReviewGame:
         self.paused = False
         self.port = None
         self.case = None
+        self.unattended = unattended
 
     def command(self, cmd, **fields):
         with socket.create_connection(('127.0.0.1', self.port), timeout=2) as client:
@@ -57,7 +58,12 @@ class ReviewGame:
 
     def close(self):
         if self.process and self.process.poll() is None:
-            self.command('quit')
+            try:
+                self.command('quit')
+            except (OSError, ValueError):
+                # Shutdown can close the transport before its acknowledgement.
+                # Still let the owned runtime flush EEPROM and exit normally.
+                pass
             self.process.wait()  # Normal owned-child shutdown; no total-run cutoff.
         self.process = None
         if self.log:
@@ -83,6 +89,8 @@ class ReviewGame:
         runtime.mkdir(parents=True, exist_ok=True)
         cards = runtime / 'saves'
         cards.mkdir(exist_ok=True)
+        for folder in ('appdata', 'localappdata'):
+            (runtime/folder).mkdir(exist_ok=True)
         if case.get('state'):
             source = self.root / case['state']
             if hashlib.sha256(source.read_bytes()).hexdigest() != case['state_sha256']:
@@ -101,6 +109,9 @@ class ReviewGame:
                    PSX_DEBUG_SERVER='1', PSX_BIOS_HLE='0', PSX_INTERNAL_RESOLUTION='native')
         argv = [str(self.exe), '--game', str(self.exe.parent/'game.toml'),
                 '--memcard-dir', str(cards), '--debug-port', str(self.port)]
+        if self.unattended:
+            argv += ['--hidden-window']
+            env['SDL_AUDIODRIVER'] = 'dummy'
         if case.get('launcher'):
             argv += ['--launcher']
         else:
