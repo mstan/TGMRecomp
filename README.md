@@ -48,3 +48,27 @@ manifest and states. The native selector opens the game only after Load is
 chosen, uses normal window/audio output, and keeps individual Pass, Bug found
 and Deferred observations beside that manifest. Prepared states and review
 notes do not belong in Git.
+
+## Generate native code
+
+The developer executable accepts the same three original inputs as recomp-ui:
+
+```text
+TGMRecompiler.exe --bios coh3002c.zip --game tgmj.zip --qsound dl-1425.bin --output generated
+```
+
+It validates and decodes the originals, then emits the native BIOS and guarded
+kernel/game C. It needs no manual extraction, private boot captures or installed
+Python. `--verify-only` checks all inputs and module identities without output.
+Use a fresh output directory; generated images and guest source remain private.
+The resulting `generated/bios` and `generated/native/overlays_static.c` match
+this consumer's CMake defaults. A host C/C++ toolchain is needed to build the
+game afterwards. The game stays LLE first.
+
+Source users can run `python tools/recompile.py` with these arguments and
+`--tools-dir <engine-native-emitters>`. Build/package instructions are in the
+engine's [developer guide](sonyzn2/docs/RECOMPILER.md); the consumer wrapper
+`tools/package_recompiler.py` produces `TGMRecompiler.exe` with its title recipe.
+
+Clone with `git clone --recurse-submodules git@github.com:mstan/TGMRecomp.git`.
+Access to the private engine, PSX integration and UI repositories is required.

@@ -1,4 +1,6 @@
 /generated/
+/generated-*/
+/dist/
 /inputs/
 /.local/
 /.cache/
