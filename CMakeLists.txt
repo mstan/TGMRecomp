@@ -20,6 +20,9 @@ sonyzn2_add_runtime(tgm-runtime
     GAME_VERSION "${PROJECT_VERSION}" DEBUG_PORT 4592
     DEFAULT_GAME_CONFIG_PATH "game.toml" PRELOADED_MODS_DIR NONE
     EXCLUDE_BUILTIN_MODS psx.enhancement.cd-speed psx.enhancement.fast-loading)
+target_compile_definitions(tgm-runtime PRIVATE PSX_BOARD_GAME_ENTRY_PC=0x80010008u
+    PSX_BOARD_LLE_STATE_RESTORE=1
+    "PSX_BOARD_GAME_ID=\"tgmj\"" "PSX_BOARD_GAME_NAME=\"Tetris: The Grand Master\"")
 add_custom_command(TARGET tgm-runtime POST_BUILD
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different
         "${CMAKE_CURRENT_SOURCE_DIR}/game.toml" "$<TARGET_FILE_DIR:tgm-runtime>/game.toml"

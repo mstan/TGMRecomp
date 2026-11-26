@@ -2,7 +2,9 @@
 
 ZN-2 native recompilation consumer for the verified `tgmj` set. This repository
 owns title identity, discovery and packaging and pins the shared `sonyzn2`
-engine, which pins PSXRecomp. The current state is bring-up, not playable.
+engine, which pins PSXRecomp. Native BIOS startup and scripted single-player
+gameplay are working. Complete mechanics, sound fidelity and player-facing
+setup remain under qualification.
 
 `board.toml` declares original member identities and ROM wiring. Supply your
 own original COH-3002C BIOS archive, TGM archive and QSound DSP image. The engine's
@@ -16,7 +18,11 @@ python sonyzn2/tools/rom_manifest.py --manifest board.toml \
   --qsound /path/to/dl-1425.bin --output .cache/roms
 ```
 
-Generated code, original inputs and private game data stay outside Git. Native
-BIOS/game execution, the recomp-ui launcher, LLE audio and the owner QA handoff
-remain in progress. See the engine's board audit for its undumped-MCU protocol
-model qualification.
+Generated code, original inputs and private game data stay outside Git. The
+command above prepares validated input regions; it does not yet produce a
+finished player build. The recomp-ui picker-to-play flow and owner QA handoff
+remain in progress. The BIOS and sound processors use LLE; host-native HLE is
+reserved for later opt-in providers. See the engine's
+[validation](sonyzn2/docs/VALIDATION.md) for individual results and its
+[board audit](sonyzn2/docs/BOARD_AUDIT.md) for the undumped-MCU protocol model
+and other open accuracy gaps.
