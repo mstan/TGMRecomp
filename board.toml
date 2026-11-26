@@ -1,0 +1,91 @@
+# Original tgmj dump identities and Capcom ZN-2 ROM wiring.
+# Metadata reference: MAME 182207084d1e54dad27d7e67df251f68b90195b3,
+# src/mame/sony/zn.cpp (CAPCOM_ZN2_BIOS and ROM_START(tgmj)).
+[board]
+id = "CAPCOM_ZN2"
+firmware = "COH-3002C"
+set = "tgmj"
+
+[[region]]
+name = "bios"
+size = 0x80000
+[[region]]
+name = "countryrom"
+size = 0x80000
+[[region]]
+name = "bankedroms"
+size = 0x3000000
+[[region]]
+name = "audiocpu"
+size = 0x40000
+[[region]]
+name = "qsound"
+size = 0x400000
+[[region]]
+name = "qsound_dsp"
+size = 0x6000
+[[region]]
+name = "cat702_1"
+size = 8
+[[region]]
+name = "cat702_2"
+size = 8
+
+[[rom]]
+source = "bios"
+file = "m534002c-59.ic353"
+region = "bios"
+size = 0x80000
+sha1 = "66e7e1d4e426466b8f48a2ba055a91b475569504"
+[[rom]]
+source = "bios"
+file = "cp10.ic652"
+region = "cat702_1"
+size = 8
+sha1 = "3c3fb8227b05dace042dc1429b9f2355b1a15638"
+[[rom]]
+source = "game"
+file = "atej_04.2h"
+region = "countryrom"
+size = 0x80000
+sha1 = "808f4b29493e74efd661d561d11cbec2f4afd1c8"
+[[rom]]
+source = "game"
+file = "ate-05m.3h"
+region = "bankedroms"
+size = 0x400000
+offset = 0
+sha1 = "78c2b1965957ff1756c25b76e549f11fc0001153"
+[[rom]]
+source = "game"
+file = "ate-06m.4h"
+region = "bankedroms"
+size = 0x400000
+offset = 0x400000
+sha1 = "c9262e8de14c4a9489f7050316012913c1caf0ff"
+[[rom]]
+source = "game"
+file = "ate_02.2e"
+region = "audiocpu"
+size = 0x20000
+sha1 = "ad6c49197a60f456367c9f78353741fb847819a1"
+[[rom]]
+source = "game"
+file = "ate-01m.3a"
+region = "qsound"
+size = 0x400000
+transform = "swap16"
+sha1 = "560e4855f6e00def5277bdd12064b49e55c3b46b"
+[[rom]]
+source = "game"
+file = "cp11"
+region = "cat702_2"
+size = 8
+sha1 = "8e837a2f1b0c146ff835f20f4b9f6f9eb7e5ff04"
+[[rom]]
+source = "qsound"
+file = "dl-1425.bin"
+region = "qsound_dsp"
+size = 0x6000
+transform = "swap16"
+sha1 = "555f50fe5cdf127619da7d854c03f4a244a0c501"

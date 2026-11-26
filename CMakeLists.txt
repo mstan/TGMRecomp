@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.20)
+project(TGMRecomp VERSION 0.1.0 LANGUAGES C CXX)
+include(CTest)
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+set(SONYZN2_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/sonyzn2" CACHE PATH "Pinned ZN-2 engine")
+set(RECOMP_UI_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/recomp-ui" CACHE PATH "Pinned recomp-ui")
+set(PSXRECOMP_ROOT "${SONYZN2_ROOT}/external/psxrecomp")
+set(PSX_EXECUTION_PROFILE REFERENCE CACHE STRING "Native LLE reference")
+set(PSXRECOMP_BIOS_STEMS COH3002C CACHE STRING "COH-3002C original firmware")
+set(PSXRECOMP_BIOS_PROFILE "${SONYZN2_ROOT}/bios/COH3002C.toml" CACHE FILEPATH "BIOS profile")
+set(PSXRECOMP_BIOS_GENERATED_DIR "${CMAKE_CURRENT_SOURCE_DIR}/generated/bios" CACHE PATH "Private generated BIOS")
+set(TGM_NATIVE_MODULES_C "${CMAKE_CURRENT_SOURCE_DIR}/generated/native/overlays_static.c"
+    CACHE FILEPATH "Private content-guarded native BIOS/game modules")
+add_subdirectory("${SONYZN2_ROOT}" sonyzn2-build)
+include("${SONYZN2_ROOT}/cmake/sonyzn2-runtime.cmake")
+sonyzn2_add_runtime(tgm-runtime
+    GAME_OVERLAY_STATIC_C "${TGM_NATIVE_MODULES_C}"
+    WINDOW_TITLE "Tetris: The Grand Master" EXE_NAME TGMRecomp
+    GAME_VERSION "${PROJECT_VERSION}" DEBUG_PORT 4592
+    DEFAULT_GAME_CONFIG_PATH "game.toml" PRELOADED_MODS_DIR NONE
+    EXCLUDE_BUILTIN_MODS psx.enhancement.cd-speed psx.enhancement.fast-loading)
+add_custom_command(TARGET tgm-runtime POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/game.toml" "$<TARGET_FILE_DIR:tgm-runtime>/game.toml"
+    VERBATIM)

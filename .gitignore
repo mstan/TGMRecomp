@@ -1,0 +1,17 @@
+/generated/
+/inputs/
+/.local/
+/.cache/
+/build*/
+/saves/
+settings.toml
+*.pyc
+__pycache__/
+*.zip
+*.7z
+*.bin
+*.iso
+*.chd
+*.cue
+*.exe
+*.dll

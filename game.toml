@@ -1,0 +1,19 @@
+# Native BIOS bring-up configuration. Game binding and UI inputs remain pending.
+[game]
+name = "Tetris: The Grand Master"
+id = "tgmj"
+
+[runtime]
+debug_port = 4592
+window_title = "Tetris: The Grand Master"
+memcard_dir = "saves"
+bios_hle = false
+hle_scheduler = false
+overlay_cache = false
+turbo_loads = false
+offer_turbo_loads = false
+
+[video]
+renderer = "software"
+internal_resolution = "native"
+aspect_ratio = "4:3"
