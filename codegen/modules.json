@@ -164,5 +164,50 @@
         "0x1FB80000"
       ]
     }
+  ],
+  "variants": [
+    {
+      "image": "kernel_patched",
+      "load_addr": "0x00000500",
+      "size": 37040,
+      "guard_bytes": 0,
+      "dispatch_entry_pcs": [
+        "0x00006A0C"
+      ]
+    }
+  ],
+  "kernel_patches": [
+    {
+      "op": "copy",
+      "address": 26616,
+      "size": 16,
+      "producer": "0x80062788",
+      "before_sha256": "bcce5de883071dfccb4072d10c4ec20ebfe46565ad2e81e7a605963dd3dd0264",
+      "image": "game",
+      "offset": 337940
+    },
+    {
+      "op": "copy",
+      "address": 26880,
+      "size": 16,
+      "producer": "0x80062788",
+      "before_sha256": "bcce5de883071dfccb4072d10c4ec20ebfe46565ad2e81e7a605963dd3dd0264",
+      "image": "game",
+      "offset": 337940
+    },
+    {
+      "op": "zero",
+      "address": 27060,
+      "size": 44,
+      "producer": "0x800626E4",
+      "before_sha256": "0d5bb0dc4b0f6e88175119522dd0d32bd490f025104722daea8a0c433310821d"
+    },
+    {
+      "op": "zero",
+      "address": 27212,
+      "size": 36,
+      "producer": "0x8006282C",
+      "before_sha256": "82e33decd8fcee9f10bd95d5c6e6c720f1f097565f2d5851a6d20e161f8833a5"
+    }
   ]
 }
