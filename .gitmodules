@@ -1,6 +1,6 @@
 [submodule "sonyzn2"]
 	path = sonyzn2
-	url = ../sonyzn2
+	url = https://github.com/mstan/sonyzn2.git
 [submodule "recomp-ui"]
 	path = recomp-ui
-	url = https://github.com/mstan/sonyzn2-recomp-ui.git
+	url = https://github.com/RetroPortingToolKit/recomp-ui.git
