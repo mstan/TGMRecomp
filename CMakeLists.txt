@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
-project(TGMRecomp VERSION 0.1.0 LANGUAGES C CXX)
+project(TGMRecomp VERSION 0.1.1 LANGUAGES C CXX)
+file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/VERSION" TGM_PLAYER_VERSION LIMIT_COUNT 1)
 include(CTest)
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
@@ -18,7 +19,7 @@ include("${SONYZN2_ROOT}/cmake/sonyzn2-runtime.cmake")
 sonyzn2_add_runtime(tgm-runtime
     GAME_OVERLAY_STATIC_C "${TGM_NATIVE_MODULES_C}"
     WINDOW_TITLE "Tetris: The Grand Master" EXE_NAME TGMRecomp
-    GAME_VERSION "${PROJECT_VERSION}" DEBUG_PORT 4592
+    GAME_VERSION "${TGM_PLAYER_VERSION}" DEBUG_PORT 4592
     DEFAULT_GAME_CONFIG_PATH "game.toml" PRELOADED_MODS_DIR NONE
     EXCLUDE_BUILTIN_MODS psx.enhancement.cd-speed psx.enhancement.fast-loading
         psx.enhancement.8mb-ram)
