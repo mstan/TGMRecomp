@@ -19,6 +19,5 @@ hle_scheduler = false
 overlay_cache = false
 
 [video]
-renderer = "software"
-internal_resolution = "native"
+# The native board playfield is 4:3; shared renderer/resolution defaults apply.
 aspect_ratio = "4:3"
