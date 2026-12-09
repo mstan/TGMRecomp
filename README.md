@@ -18,9 +18,10 @@ This is an early proof-of-concept player with limited compatibility and polish.
 Download the Windows player ZIP from [Releases](https://github.com/mstan/TGMRecomp/releases),
 extract it, and run `TGMRecomp.exe`.
 
-Select your original TGM game ROM archive, matching ZN-2 BIOS archive and QSound
-firmware in the launcher, then press **Play**. The player ships compiled game
-code; these original inputs are required to run it.
+In the launcher, select your original `tgmj.zip` game archive, `coh3002c.zip`
+BIOS archive, and `dl-1425.bin` QSound firmware (or a ZIP containing it), then
+press **Play**. The player ships compiled game code; these original inputs are
+required to run it.
 
 ## About this project
 
